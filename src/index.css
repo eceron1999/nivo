@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@theme {
+  /* NIVO color palette */
+  --color-nivo-bg: #191b1f;
+  --color-nivo-surface: #22252b;
+  --color-nivo-gold: #c6a66b;
+  --color-nivo-text: #f5f5f4;
+  --color-nivo-muted: #a1a1aa;
+  --color-nivo-border: #343840;
+
+  /* Typography */
+  --font-sans: "Inter Variable", sans-serif;
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-nivo-bg);
+    color: var(--color-nivo-text);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
