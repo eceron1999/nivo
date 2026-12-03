@@ -1,11 +1,11 @@
 import { Link } from "react-router"
 import { Search, ShoppingBag, Menu, X } from "lucide-react"
 import { useState } from "react"
+import { interactiveTextClasses } from "../../lib/styles"
 
 function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    const interactiveTextClasses = 'hover:text-nivo-gold active:text-nivo-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg transition-colors duration-200'
     const navLinkClasses = `text-base font-medium text-nivo-muted rounded-sm lg:text-sm ${interactiveTextClasses}`
     const iconButtonClasses = `inline-flex shrink-0 items-center justify-center w-11 h-11 text-nivo-muted rounded-md cursor-pointer ${interactiveTextClasses}`
     const closeMenu = () => setIsMenuOpen(false)
@@ -26,8 +26,7 @@ function Navbar() {
                     <Link to="/smartphones" onClick={closeMenu} className={navLinkClasses}>Smartphones</Link>
                     <Link to="/laptops" onClick={closeMenu} className={navLinkClasses}>Laptops</Link>
                     <Link to="/audio" onClick={closeMenu} className={navLinkClasses}>Audio</Link>
-                    <Link to="/cameras" onClick={closeMenu} className={navLinkClasses}>Cameras</Link>
-                    <Link to="/wearables" onClick={closeMenu} className={navLinkClasses}>Wearables</Link>
+                    <Link to="/tablets" onClick={closeMenu} className={navLinkClasses}>Tablets</Link>
                 </nav>
 
                 <div className="flex items-center gap-2">
