@@ -44,45 +44,48 @@ function HomePage() {
     </section>
 
     {/* Categories Section */}
-    <section className='w-full px-6 pt-10 pb-16'>
-      <h2 className='text-2xl font-semibold tracking-tight text-center'>Explore Categories</h2>
+    <section className='w-full px-6 pt-10 pb-16 md:px-8 md:pt-12 md:pb-20'>
+      <div className='mx-auto w-full max-w-7xl'>
+        <h2 className='text-2xl font-semibold tracking-tight text-center'>Explore Categories</h2>
 
-      <p className='mt-2 text-sm text-center text-nivo-muted'>
-        Discover technology designed around you.
-      </p>
+        <p className='mt-2 text-sm text-center text-nivo-muted'>
+          Discover technology designed around you.
+        </p>
 
-      <div className="grid grid-cols-2 mt-8 gap-4">
-        <Link to="/smartphones" className={linkClasses}>
-          <div className={imgDivClasses}>
-            <img src={aurelX1Image} alt="" className={imgClasses} />
-          </div>
+        {/* Category Cards */}
+        <div className="grid grid-cols-2 mt-8 gap-4 md:gap-6 lg:grid-cols-4">
+          <Link to="/smartphones" className={linkClasses}>
+            <div className={imgDivClasses}>
+              <img src={aurelX1Image} alt="" className={imgClasses} />
+            </div>
 
-          <span className={imgLabelClasses}>Smartphones</span>
-        </Link>
+            <span className={imgLabelClasses}>Smartphones</span>
+          </Link>
 
-        <Link to="/laptops" className={linkClasses}>
-          <div className={imgDivClasses}>
-            <img src={sonaraBudsImage} alt="" className={imgClasses} />
-          </div>  
+          <Link to="/laptops" className={linkClasses}>
+            <div className={imgDivClasses}>
+              <img src={sonaraBudsImage} alt="" className={imgClasses} />
+            </div>  
 
-          <span className={imgLabelClasses}>Laptops</span>
-        </Link>
+            <span className={imgLabelClasses}>Laptops</span>
+          </Link>
 
-        <Link to="/tablets" className={linkClasses}>
-          <div className={imgDivClasses}>
-            <img src={vyraBudsImage} alt="" className={imgClasses} />
-          </div>
+          <Link to="/tablets" className={linkClasses}>
+            <div className={imgDivClasses}>
+              <img src={vyraBudsImage} alt="" className={imgClasses} />
+            </div>
 
-          <span className={imgLabelClasses}>Tablets</span>
-        </Link>
+            <span className={imgLabelClasses}>Tablets</span>
+          </Link>
 
-        <Link to="/audio" className={linkClasses}>
-          <div className={imgDivClasses}>
-            <img src={vyraBudsImage} alt="" className={imgClasses} />
-          </div>
+          <Link to="/audio" className={linkClasses}>
+            <div className={imgDivClasses}>
+              <img src={vyraBudsImage} alt="" className={imgClasses} />
+            </div>
 
-          <span className={imgLabelClasses}>Audio</span>
-        </Link>
+            <span className={imgLabelClasses}>Audio</span>
+          </Link>
+        </div>
       </div>
     </section>
     </>
