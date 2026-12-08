@@ -1,0 +1,38 @@
+import { Link } from 'react-router'
+import aurelX1Image from '../../assets/images/aurel-x1.png'
+
+function HeroSection() {
+    return (
+        <section aria-labelledby="hero-title" className="w-full min-h-[78svh] bg-nivo-hero md:min-h-[74svh] lg:min-h-0 lg:h-[73svh]">
+            <div className="flex flex-col mx-auto max-w-7xl min-h-[74svh] px-6 pt-8 pb-6 sm:pb-12 lg:min-h-0 lg:h-full">
+                <div className="flex flex-col flex-1 items-center justify-between gap-6 md:grid md:grid-cols-2 md:items-center md:gap-x-12">
+
+                    <div className='flex flex-col items-center md:col-start-1 md:row-start-1'>
+                        {/* Header */}
+                        <h1 id="hero-title" className="text-5xl font-medium text-center tracking-tight leading-[1.05] md:text-6xl">
+                        Technology. 
+                        <span className="block text-nivo-gold">Refined.</span>
+                        </h1>
+
+                        {/* Divider */}
+                        <div aria-hidden="true" className='w-9 h-px mt-4 bg-nivo-gold'></div>
+                    </div>
+
+                    <p className="max-w-md px-2 text-sm leading-relaxed text-nivo-muted text-center md:mx-auto md:text-lg">
+                        Thoughtfully selected technology, designed to elevate everyday life.
+                    </p>
+
+                    <div className="relative flex items-center justify-center md:col-start-2 md:row-start-1 md:row-span-3">
+                        <img src={aurelX1Image} alt='AUREL X1 premium over-ear headphones in matte black' className="w-full max-w-105 h-auto object-contain md:max-w-lg lg:max-w-110" />
+                    </div>
+
+                    <Link to="/products" className='w-full px-7 py-4 font-medium text-center text-nivo-bg bg-nivo-gold rounded-md cursor-pointer md:w-auto md:min-w-48 active:scale-[0.98] active:brightness-90 hover:brightness-95 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-nivo-gold/10 focus-visible:outline-2 focus-visible:outline-nivo-gold focus-visible:outline-offset-2 transition-all duration-200'>
+                        View All Products
+                    </Link>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+export default HeroSection
