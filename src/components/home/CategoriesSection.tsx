@@ -10,7 +10,7 @@ function CategoriesSection() {
     const imgLabelClasses = "text-base font-semibold px-4 py-3 text-center border-t border-nivo-border"
 
     return (
-        <section className='w-full px-6 pt-10 pb-16 md:px-8 md:pt-12 md:pb-20'>
+        <section className='w-full px-6 py-12 md:px-8 md:pb-16'>
             <div className='mx-auto w-full max-w-7xl'>
                 <h2 className='text-2xl font-semibold tracking-tight text-center'>Explore Categories</h2>
 
