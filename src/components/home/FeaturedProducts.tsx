@@ -1,8 +1,9 @@
+import { useState } from 'react'
+import ButtonLink from '../ui/ButtonLink'
 import aurelX1 from '../../assets/images/aurel-audio.png'
 import solisFlex14 from '../../assets/images/solis-laptop.png'
 import elaraTabAir from '../../assets/images/elara-tablet.png'
 import nexoEdge from '../../assets/images/nexo-phone.png'
-import ButtonLink from '../ui/ButtonLink'
 
 type Product = {
     image: string
@@ -53,51 +54,86 @@ const featuredProducts: Product[] = [
     },
 ]
 
+const currencyFormatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+})
+
 function FeaturedProducts() {
+    const [activeIndex, setActiveIndex] = useState(0)
+
+    const { name, image, brand, category, description, price, link } = featuredProducts[activeIndex]
+
+    function handleNext() {
+        setActiveIndex(currentIndex => {
+            if (currentIndex === featuredProducts.length - 1) {
+                return 0
+            } else {
+                return currentIndex + 1
+            }
+        })
+    }
+
+    function handlePrevious() {
+        setActiveIndex(currentIndex => {
+            if (currentIndex === 0) {
+                return featuredProducts.length - 1
+            } else {
+                return currentIndex - 1
+            }
+        })
+    }
+
     return (
         <section className="w-full px-6 py-12 bg-nivo-surface md:px-8 md:py-16">
             <div className="mx-auto w-full max-w-7xl">
                 <h2 className="text-2xl font-semibold tracking-tight text-center">Featured Products</h2>
 
-                <div className="mt-8 py-4 bg-nivo-bg border border-nivo-border rounded-2xl overflow-hidden lg:py-0">
-                    <div className="grid grid-cols-1 lg:grid-cols-2">
+                {/* Product Card */}
+                <div className="relative mt-8 py-4 bg-nivo-bg border border-nivo-border rounded-2xl overflow-hidden lg:py-0">
+                    <button type='button' onClick={handlePrevious} aria-label='Previous product' className='absolute left-4 flex items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
+                        {'<'}
+                    </button>
 
+                    <div className="grid grid-cols-1 lg:grid-cols-2">
                         {/* Image */}
                         <div className="relative flex items-center justify-center h-70 bg-nivo-bg sm:h-90 lg:h-120">
-                            <img src={aurelX1} alt="" className='w-full h-full object-contain p-8 lg:p-12' />
+                            <img src={image} alt={name} className='w-full h-full object-contain p-8 lg:p-12' />
                         </div>
                         
                         <div className='flex flex-col justify-center px-8 pb-10 sm:p-8 md:px-10 lg:p-12'>
                             {/* Label */}
                             <span className='text-xs font-semibold uppercase tracking-[0.2em] text-nivo-gold'>
-                                AUREL &bull; AUDIO
+                                {brand} &bull; {category}
                             </span>
 
                             {/* Product Name */}
                             <h3 className='text-3xl font-semibold mt-8 tracking-tight text-center text-white'>
-                                AUREL X1
+                                {name}
                             </h3>
 
                             {/* Description */}
                             <p className='max-w-sm text-sm mx-auto mt-4 leading-relaxed text-center text-nivo-muted'>
-                                Experience immersive sound with precision-engineered drivers, rich detail, and a refined wireless design.
+                                {description}
                             </p>
                             
                             <div className='flex items-end justify-between mt-8 pt-8 gap-3 border-t border-nivo-border'>
                                 {/* Price */}
                                 <p className='text-2xl font-semibold tracking-tight text-white'>
-                                    $249.00
+                                    {currencyFormatter.format(price)}
                                 </p>
 
                                 {/* Product Button */}
-                                <ButtonLink to="/products/aurel-x1" size="medium" className='shrink-0'>
+                                <ButtonLink to={link} size="medium" className='shrink-0'>
                                     Discover Product
                                 </ButtonLink>
                             </div>
-
                         </div>
-
                     </div>
+                    
+                    <button type='button' onClick={handleNext} aria-label='Next product' className='absolute right-4 flex items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
+                        {'>'}
+                    </button>
                 </div>
             </div>
         </section>

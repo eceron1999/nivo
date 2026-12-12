@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
-import aurelX1Image from '../../assets/images/aurel-x1.png'
-import vyraBudsImage from '../../assets/images/vyra-move-earbuds.png'
-import sonaraBudsImage from '../../assets/images/sonara-buds-pro.png'
+import aurelX1Image from '../../assets/images/aurel-audio.png'
+import vyraBudsImage from '../../assets/images/vyra-audio.png'
+import sonaraBudsImage from '../../assets/images/sonara-audio.png'
 
 function CategoriesSection() {
     const linkClasses = "group flex flex-col bg-nivo-surface border border-nivo-border rounded-2xl overflow-hidden active:border-nivo-gold active:bg-nivo-bg hover:border-nivo-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg transition-colors duration-200"

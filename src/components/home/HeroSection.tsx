@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import aurelX1Image from '../../assets/images/aurel-x1.png'
+import aurelX1Image from '../../assets/images/aurel-audio.png'
 
 function HeroSection() {
     return (
