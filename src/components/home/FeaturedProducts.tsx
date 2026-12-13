@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import ButtonLink from '../ui/ButtonLink'
 import aurelX1 from '../../assets/images/aurel-audio.png'
 import solisFlex14 from '../../assets/images/solis-laptop.png'
@@ -64,6 +64,8 @@ function FeaturedProducts() {
 
     const { name, image, brand, category, description, price, link } = featuredProducts[activeIndex]
 
+    const touchStartX = useRef<number | null>(null);
+
     function handleNext() {
         setActiveIndex(currentIndex => {
             if (currentIndex === featuredProducts.length - 1) {
@@ -84,14 +86,36 @@ function FeaturedProducts() {
         })
     }
 
+    function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+        touchStartX.current = e.touches[0].clientX
+    }
+
+    function handleTouchEnd(e: React.TouchEvent<HTMLDivElement>) {
+        if (touchStartX.current === null) {
+            return
+        }
+
+        const touchEndX = e.changedTouches[0].clientX;
+
+        const swipeDistance = touchStartX.current - touchEndX;
+
+        if (swipeDistance > 60) {
+            handleNext()
+        } else if (swipeDistance < -60) {
+            handlePrevious()
+        }
+
+        touchStartX.current = null
+    }
+
     return (
         <section className="w-full px-6 py-12 bg-nivo-surface md:px-8 md:py-16">
             <div className="mx-auto w-full max-w-7xl">
                 <h2 className="text-2xl font-semibold tracking-tight text-center">Featured Products</h2>
 
                 {/* Product Card */}
-                <div className="relative mt-8 py-4 bg-nivo-bg border border-nivo-border rounded-2xl overflow-hidden lg:py-0">
-                    <button type='button' onClick={handlePrevious} aria-label='Previous product' className='absolute left-4 flex items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
+                <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} className="relative mt-8 py-4 bg-nivo-bg border border-nivo-border rounded-2xl overflow-hidden lg:py-0">
+                    <button type='button' onClick={handlePrevious} aria-label='Previous product' className='hidden md:flex absolute left-4 items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
                         {'<'}
                     </button>
 
@@ -131,7 +155,7 @@ function FeaturedProducts() {
                         </div>
                     </div>
                     
-                    <button type='button' onClick={handleNext} aria-label='Next product' className='absolute right-4 flex items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
+                    <button type='button' onClick={handleNext} aria-label='Next product' className='hidden md:flex absolute right-4 items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
                         {'>'}
                     </button>
                 </div>
