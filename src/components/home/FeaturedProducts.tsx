@@ -1,9 +1,9 @@
 import { useState, useRef } from 'react'
 import ButtonLink from '../ui/ButtonLink'
-import aurelX1 from '../../assets/images/aurel-audio.png'
-import solisFlex14 from '../../assets/images/solis-laptop.png'
-import elaraTabAir from '../../assets/images/elara-tablet.png'
-import nexoEdge from '../../assets/images/nexo-phone.png'
+import elaraAir from '../../assets/images/elara-laptop.png'
+import solisMini from '../../assets/images/solis-phone.png'
+import nexoTab8 from '../../assets/images/nexo-tablet.png'
+import sonaraBudsPro from '../../assets/images/sonara-audio.png'
 
 type Product = {
     image: string
@@ -17,40 +17,40 @@ type Product = {
 
 const featuredProducts: Product[] = [
     {
-        name: 'SOLIS Flex 14',
-        image: solisFlex14,
-        brand: 'SOLIS',
-        category: 'Laptops',
-        description: 'Designed for focused work and everyday versatility, bringing performance and refined design together in one portable experience.',
-        price: 1499,
-        link: '/products/solis-flex-14',
-    },
-    {
-        name: 'NEXO Edge',
-        image: nexoEdge,
-        brand: 'NEXO',
-        category: 'Smartphones',
-        description: 'Modern design meets everyday performance. Experience a refined smartphone built to keep you connected wherever life takes you.',
-        price: 899,
-        link: '/products/nexo-edge',
-    },
-    {
-        name: 'ELARA Tab Air',
-        image: elaraTabAir,
+        name: 'ELARA Air',
+        image: elaraAir,
         brand: 'ELARA',
-        category: 'Tablets',
-        description: 'A refined tablet experience designed for creativity, productivity, and entertainment, wherever inspiration takes you.',
-        price: 749,
-        link: '/products/elara-tab-air',
+        category: 'Laptops',
+        description: 'A versatile 2-in-1 experience combining a refined tablet display with the flexibility of a detachable keyboard, designed for work and creativity wherever you go.',
+        price: 1299,
+        link: '/products/elara-air',
     },
     {
-        name: 'AUREL X1',
-        image: aurelX1,
-        brand: 'AUREL',
+        name: 'SOLIS Mini',
+        image: solisMini,
+        brand: 'SOLIS',
+        category: 'Smartphones',
+        description: 'Compact by design, powerful by nature. SOLIS Mini delivers a refined smartphone experience with a vibrant display, capable performance, and a sleek form built for everyday use.',
+        price: 699,
+        link: '/products/solis-mini',
+    },
+    {
+        name: 'NEXO Tab 8',
+        image: nexoTab8,
+        brand: 'NEXO',
+        category: 'Tablets',
+        description: 'A compact tablet designed for life on the move, featuring a crisp display, a refined metal finish, and versatile performance for productivity and entertainment.',
+        price: 549,
+        link: '/products/nexo-tab-8',
+    },
+    {
+        name: 'SONARA Buds Pro',
+        image: sonaraBudsPro,
+        brand: 'SONARA',
         category: 'Audio',
-        description: 'Experience immersive sound with precision-engineered drivers, rich detail, and a refined wireless design.',
-        price: 249,
-        link: '/products/aurel-x1',
+        description: 'Experience immersive sound in a compact, refined design. SONARA Buds Pro deliver rich audio, adaptive noise cancellation, and a comfortable fit for everyday listening.',
+        price: 199,
+        link: '/products/sonara-buds-pro',
     },
 ]
 
@@ -109,13 +109,14 @@ function FeaturedProducts() {
     }
 
     return (
-        <section className="w-full px-6 py-12 bg-nivo-surface md:px-8 md:py-16">
+        <section className="w-full px-6 py-12 bg-nivo-surface md:px-8 md:pb-16">
             <div className="mx-auto w-full max-w-7xl">
                 <h2 className="text-2xl font-semibold tracking-tight text-center">Featured Products</h2>
 
                 {/* Product Card */}
                 <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} className="relative mt-8 py-4 bg-nivo-bg border border-nivo-border rounded-2xl overflow-hidden lg:py-0">
-                    <button type='button' onClick={handlePrevious} aria-label='Previous product' className='hidden md:flex absolute left-4 items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
+                    {/* Left Arrow Button */}
+                    <button type='button' onClick={handlePrevious} aria-label='Previous product' className='hidden sm:flex absolute left-4 items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
                         {'<'}
                     </button>
 
@@ -125,14 +126,14 @@ function FeaturedProducts() {
                             <img src={image} alt={name} className='w-full h-full object-contain p-8 lg:p-12' />
                         </div>
                         
-                        <div className='flex flex-col justify-center px-8 pb-10 sm:p-8 md:px-10 lg:p-12'>
+                        <div className='flex flex-col justify-center px-8 pb-5 sm:p-8 md:px-10 lg:p-12 lg:justify-between'>
                             {/* Label */}
                             <span className='text-xs font-semibold uppercase tracking-[0.2em] text-nivo-gold'>
                                 {brand} &bull; {category}
                             </span>
 
                             {/* Product Name */}
-                            <h3 className='text-3xl font-semibold mt-8 tracking-tight text-center text-white'>
+                            <h3 className='text-3xl font-semibold mt-6 tracking-tight text-center text-white'>
                                 {name}
                             </h3>
 
@@ -140,8 +141,17 @@ function FeaturedProducts() {
                             <p className='max-w-sm text-sm mx-auto mt-4 leading-relaxed text-center text-nivo-muted'>
                                 {description}
                             </p>
+
+                            {/* Dots */}
+                            <div className="flex items-center justify-center gap-2 mt-6">
+                                {featuredProducts.map((product, index) => (
+                                    <button key={product.name} type='button' aria-label={`Go to ${product.name}`} onClick={() => setActiveIndex(index)} aria-current={activeIndex === index ? 'true' : undefined} className={`h-1.5 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold transition-all duration-300 ease-in-out ${activeIndex === index ? 'w-8 bg-nivo-gold' : 'w-2 bg-nivo-muted/50'}`}>
+                                    </button>
+                                ))}
+                            </div>
                             
-                            <div className='flex items-end justify-between mt-8 pt-8 gap-3 border-t border-nivo-border'>
+                            {/* Border */}
+                            <div className='flex items-end justify-between mt-4 pt-8 gap-3 border-t border-nivo-border lg:mt-0'>
                                 {/* Price */}
                                 <p className='text-2xl font-semibold tracking-tight text-white'>
                                     {currencyFormatter.format(price)}
@@ -155,9 +165,11 @@ function FeaturedProducts() {
                         </div>
                     </div>
                     
-                    <button type='button' onClick={handleNext} aria-label='Next product' className='hidden md:flex absolute right-4 items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
+                    {/* Right Arrow Button */}
+                    <button type='button' onClick={handleNext} aria-label='Next product' className='hidden sm:flex absolute right-4 items-center justify-center top-1/2 -translate-y-1/2 w-11 h-11 z-10 text-xl font-medium text-nivo-gold bg-nivo-surface/90 border border-nivo-border rounded-full shadow-lg backdrop-blur-sm cursor-pointer transition-all duration-200 hover:border-nivo-gold hover:bg-nivo-bg active:bg-nivo-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nivo-gold focus-visible:ring-offset-2 focus-visible:ring-offset-nivo-bg'>
                         {'>'}
                     </button>
+
                 </div>
             </div>
         </section>
