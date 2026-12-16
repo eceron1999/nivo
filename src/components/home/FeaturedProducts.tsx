@@ -21,7 +21,7 @@ const featuredProducts: Product[] = [
         image: elaraAir,
         brand: 'ELARA',
         category: 'Laptops',
-        description: 'A versatile 2-in-1 experience combining a refined tablet display with the flexibility of a detachable keyboard, designed for work and creativity wherever you go.',
+        description: 'A versatile 2-in-1 laptop featuring a refined touchscreen display and detachable keyboard, designed to support productivity, creativity, and flexibility wherever your day takes you.',
         price: 1299,
         link: '/products/elara-air',
     },
@@ -30,7 +30,7 @@ const featuredProducts: Product[] = [
         image: solisMini,
         brand: 'SOLIS',
         category: 'Smartphones',
-        description: 'Compact by design, powerful by nature. SOLIS Mini delivers a refined smartphone experience with a vibrant display, capable performance, and a sleek form built for everyday use.',
+        description: 'Compact by design, powerful by nature. SOLIS Mini combines a vibrant display, capable performance, and a sleek, refined form for effortless everyday use.',
         price: 699,
         link: '/products/solis-mini',
     },
@@ -39,7 +39,7 @@ const featuredProducts: Product[] = [
         image: nexoTab8,
         brand: 'NEXO',
         category: 'Tablets',
-        description: 'A compact tablet designed for life on the move, featuring a crisp display, a refined metal finish, and versatile performance for productivity and entertainment.',
+        description: 'A compact tablet featuring a crisp display, refined metal finish, and versatile performance, thoughtfully designed for productivity and entertainment wherever life takes you.',
         price: 549,
         link: '/products/nexo-tab-8',
     },
@@ -48,7 +48,7 @@ const featuredProducts: Product[] = [
         image: sonaraBudsPro,
         brand: 'SONARA',
         category: 'Audio',
-        description: 'Experience immersive sound in a compact, refined design. SONARA Buds Pro deliver rich audio, adaptive noise cancellation, and a comfortable fit for everyday listening.',
+        description: 'Experience immersive sound with adaptive noise cancellation, rich audio, and a comfortable fit, all brought together in a compact, refined design for everyday listening.',
         price: 199,
         link: '/products/sonara-buds-pro',
     },
@@ -109,7 +109,7 @@ function FeaturedProducts() {
     }
 
     return (
-        <section className="w-full px-6 py-12 bg-nivo-surface md:px-8 md:pb-16">
+        <section className="w-full px-6 pt-12 pb-16 bg-nivo-surface md:px-8 md:pb-20">
             <div className="mx-auto w-full max-w-7xl">
                 <h2 className="text-2xl font-semibold tracking-tight text-center">Featured Products</h2>
 
@@ -123,12 +123,12 @@ function FeaturedProducts() {
                     <div className="grid grid-cols-1 lg:grid-cols-2">
                         {/* Image */}
                         <div className="relative flex items-center justify-center h-70 bg-nivo-bg sm:h-90 lg:h-120">
-                            <img src={image} alt={name} className='w-full h-full object-contain p-8 lg:p-12' />
+                            <img src={image} alt={name} className='w-full h-full object-contain p-8 lg:py-12 lg:pr-12 lg:pl-18' />
                         </div>
                         
-                        <div className='flex flex-col justify-center px-8 pb-5 sm:p-8 md:px-10 lg:p-12 lg:justify-between'>
+                        <div className='flex flex-col justify-center px-8 pb-5 sm:p-8 md:px-10 lg:justify-between lg:py-12 lg:pl-12 lg:pr-18'>
                             {/* Label */}
-                            <span className='text-xs font-semibold uppercase tracking-[0.2em] text-nivo-gold'>
+                            <span className='text-xs font-semibold uppercase tracking-[0.2em] text-nivo-gold sm:mt-6 lg:mt-0'>
                                 {brand} &bull; {category}
                             </span>
 
@@ -151,7 +151,7 @@ function FeaturedProducts() {
                             </div>
                             
                             {/* Border */}
-                            <div className='flex items-end justify-between mt-4 pt-8 gap-3 border-t border-nivo-border lg:mt-0'>
+                            <div className='flex flex-col items-center gap-4 mt-4 pt-6 border-t border-nivo-border min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between min-[400px]:gap-3 min-[400px]:pt-8 lg:mt-0 lg:pb-0'>
                                 {/* Price */}
                                 <p className='text-2xl font-semibold tracking-tight text-white'>
                                     {currencyFormatter.format(price)}

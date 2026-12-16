@@ -1,6 +1,6 @@
 function BrandStatement() {
     return (
-        <section className="w-full px-6 py-16 md:px-8 md:py-24">
+        <section className="w-full px-6 py-16 md:px-8 md:py-20">
             <div className="flex flex-col items-center mx-auto w-full max-w-7xl gap-4">
                 <span className="text-xs font-semibold text-nivo-gold uppercase tracking-[0.25em]">
                     The Nivo Philosophy
