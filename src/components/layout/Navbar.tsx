@@ -11,7 +11,7 @@ function Navbar() {
     const closeMenu = () => setIsMenuOpen(false)
 
     return (
-        <header className="w-full border-b border-nivo-border">
+        <header className="sticky top-0 z-50 w-full bg-nivo-bg border-b border-nivo-border">
             <div className="flex items-center justify-between px-6 py-4 lg:gap-8">
                 <Link to="/" className={`text-2xl font-semibold tracking-widest ${interactiveTextClasses}`}>
                     NIVO
